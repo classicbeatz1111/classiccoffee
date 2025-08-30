@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Coffee</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Advanced Animations */
+        @keyframes heroFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-15px) rotate(1deg);
+            }
+
+            50% {
+                transform: translateY(-25px) rotate(0deg);
+            }
+
+            75% {
+                transform: translateY(-10px) rotate(-1deg);
+            }
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(245, 158, 11, 0.4), 0 0 60px rgba(245, 158, 11, 0.2);
+                transform: scale(1);
+            }
+
+            50% {
+                box-shadow: 0 0 50px rgba(245, 158, 11, 0.6), 0 0 100px rgba(245, 158, 11, 0.3);
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes steamRise {
+            0% {
+                opacity: 0.3;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+
+            25% {
+                opacity: 0.7;
+                transform: translateY(-20px) scale(1.1) rotate(2deg);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: translateY(-40px) scale(1.2) rotate(-1deg);
+            }
+
+            75% {
+                opacity: 0.6;
+                transform: translateY(-60px) scale(1.1) rotate(1deg);
+            }
+
+            100% {
+                opacity: 0.2;
+                transform: translateY(-80px) scale(0.8) rotate(0deg);
+            }
+        }
+
+        @keyframes particleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px) translateX(0px) rotate(0deg);
+                opacity: 0.6;
+            }
+
+            25% {
+                transform: translateY(-30px) translateX(10px) rotate(90deg);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: translateY(-60px) translateX(-5px) rotate(180deg);
+                opacity: 1;
+            }
+
+            75% {
+                transform: translateY(-40px) translateX(15px) rotate(270deg);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes textGlow {
+
+            0%,
+            100% {
+                text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+            }
+
+            50% {
+                text-shadow: 0 0 40px rgba(245, 158, 11, 0.8), 0 0 60px rgba(245, 158, 11, 0.4);
+            }
+        }
+
+        @keyframes backgroundShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotate(-10deg);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1) rotate(5deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes wiggle {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(3deg);
+            }
+
+            75% {
+                transform: rotate(-3deg);
+            }
+        }
+
+
+
+        /* Animation Classes */
+        .animate-hero-float {
+            animation: heroFloat 8s ease-in-out infinite;
+        }
+
+        .animate-fade-in-scale {
+            animation: fadeInScale 1.2s ease-out forwards;
+        }
+
+        .animate-slide-in-left {
+            animation: slideInLeft 1s ease-out forwards;
+        }
+
+        .animate-slide-in-right {
+            animation: slideInRight 1s ease-out forwards;
+        }
+
+        .animate-slide-in-up {
+            animation: slideInUp 1s ease-out forwards;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        .animate-steam-rise {
+            animation: steamRise 4s ease-in-out infinite;
+        }
+
+        .animate-particle-float {
+            animation: particleFloat 6s ease-in-out infinite;
+        }
+
+        .animate-text-glow {
+            animation: textGlow 2s ease-in-out infinite;
+        }
+
+        .animate-background-shift {
+            animation: backgroundShift 15s ease infinite;
+        }
+
+        .animate-bounce-in {
+            animation: bounceIn 1.5s ease-out forwards;
+        }
+
+        .animate-wiggle {
+            animation: wiggle 2s ease-in-out infinite;
+        }
+
+
+        /* Advanced Gradients */
+        .bg-hero-gradient {
+            background: linear-gradient(-45deg, #1a0b0b, #2d1b1b, #8b4513, #a0522d, #cd853f);
+            background-size: 400% 400%;
+        }
+
+        .bg-coffee-steam {
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+        }
+
+        /* Glass morphism effect */
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a0b0b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #8b4513, #cd853f);
+            border-radius: 4px;
+        }
+
+        /* Responsive optimizations */
+        @media (max-width: 768px) {
+            .animate-hero-float {
+                animation-duration: 6s;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-body overflow-x-hidden">
+
+
+
+    <!-- Animated Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-morphism transition-all duration-500" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3 animate-slide-in-left">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-coffee text-white text-xl animate-wiggle"></i>
+                    </div>
+                    <span class="text-white font-display font-bold text-2xl animate-text-glow">Classic Coffee</span>
+                </div>
+
+                <div class="hidden md:flex space-x-8 animate-fade-in-scale" style="animation-delay: 0.5s;">
+                    <a href="#home"
+                        class="text-amber-200 hover:text-amber-400 transition-all duration-300 transform hover:scale-110 font-semibold">Home</a>
+                    <a href="#about"
+                        class="text-amber-200 hover:text-amber-400 transition-all duration-300 transform hover:scale-110 font-semibold">About</a>
+                    <a href="#menu"
+                        class="text-amber-200 hover:text-amber-400 transition-all duration-300 transform hover:scale-110 font-semibold">Menu</a>
+                    <a href="#contact"
+                        class="text-amber-200 hover:text-amber-400 transition-all duration-300 transform hover:scale-110 font-semibold">Contact</a>
+                </div>
+
+                <button class="md:hidden text-amber-200 animate-bounce-in" onclick="toggleMobileMenu()">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="md:hidden glass-morphism hidden">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#home"
+                    class="block px-4 py-3 text-amber-200 hover:text-amber-400 hover:bg-white/10 rounded-lg transition-all duration-300">Home</a>
+                <a href="#about"
+                    class="block px-4 py-3 text-amber-200 hover:text-amber-400 hover:bg-white/10 rounded-lg transition-all duration-300">About</a>
+                <a href="#menu"
+                    class="block px-4 py-3 text-amber-200 hover:text-amber-400 hover:bg-white/10 rounded-lg transition-all duration-300">Menu</a>
+                <a href="#contact"
+                    class="block px-4 py-3 text-amber-200 hover:text-amber-400 hover:bg-white/10 rounded-lg transition-all duration-300">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen relative overflow-hidden bg-hero-gradient animate-background-shift">
+
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <!-- Floating Particles -->
+            <div class="absolute top-20 left-10 w-3 h-3 bg-amber-400 rounded-full animate-particle-float opacity-70">
+            </div>
+            <div class="absolute top-32 right-20 w-4 h-4 bg-orange-400 rounded-full animate-particle-float opacity-60"
+                style="animation-delay: 1s;"></div>
+            <div class="absolute top-48 left-1/4 w-2 h-2 bg-yellow-400 rounded-full animate-particle-float opacity-80"
+                style="animation-delay: 2s;"></div>
+            <div class="absolute top-64 right-1/3 w-5 h-5 bg-amber-300 rounded-full animate-particle-float opacity-50"
+                style="animation-delay: 3s;"></div>
+            <div class="absolute bottom-40 left-16 w-3 h-3 bg-orange-300 rounded-full animate-particle-float opacity-70"
+                style="animation-delay: 4s;"></div>
+            <div class="absolute bottom-60 right-12 w-4 h-4 bg-amber-500 rounded-full animate-particle-float opacity-60"
+                style="animation-delay: 5s;"></div>
+
+            <!-- Coffee Bean Shapes -->
+            <div class="absolute top-1/4 left-8 text-4xl animate-hero-float opacity-40" style="animation-delay: 1s;"><i
+                    class="fas fa-seedling text-amber-600"></i></div>
+            <div class="absolute top-1/3 right-16 text-3xl animate-hero-float opacity-50" style="animation-delay: 2s;">
+                <i class="fas fa-seedling text-amber-700"></i></div>
+            <div class="absolute bottom-1/4 left-20 text-5xl animate-hero-float opacity-30"
+                style="animation-delay: 3s;"><i class="fas fa-seedling text-amber-500"></i></div>
+            <div class="absolute bottom-1/3 right-8 text-2xl animate-hero-float opacity-60"
+                style="animation-delay: 4s;"><i class="fas fa-seedling text-amber-800"></i></div>
+
+            <!-- Star Effects -->
+            <div class="absolute top-16 left-1/2 text-2xl animate-pulse opacity-70"><i
+                    class="fas fa-star text-yellow-400"></i></div>
+            <div class="absolute top-80 right-1/4 text-3xl animate-pulse opacity-50" style="animation-delay: 1.5s;"><i
+                    class="fas fa-star text-yellow-300"></i></div>
+            <div class="absolute bottom-32 left-1/3 text-2xl animate-pulse opacity-60" style="animation-delay: 2.5s;"><i
+                    class="fas fa-star text-yellow-500"></i></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center min-h-screen py-12">
+
+                <!-- Left Content -->
+                <div class="text-center lg:text-left space-y-8">
+                    <!-- Main Heading -->
+                    <div class="animate-slide-in-left">
+                        <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl font-bold text-white leading-tight">
+                            <span class="inline-block animate-bounce-in">Premium</span>
+                            <span
+                                class="block text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 animate-text-glow"
+                                style="animation-delay: 0.3s;">
+
+                            </span>
+                            <span class="block animate-bounce-in" style="animation-delay: 0.6s;">Experience</span>
+                        </h1>
+                    </div>
+
+                    <!-- Subtitle -->
+                    <div class="animate-fade-in-scale" style="animation-delay: 0.9s;">
+                        <p class="text-xl sm:text-2xl text-amber-100 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            From farm to cup, we partner with select growers, uphold sustainable practices, and master
+                            precision roasting
+                            <span class="text-amber-300 font-semibold">delivering a coffee experience worthy of your
+                                highest expectations.</span>
+                        </p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start animate-slide-in-up"
+                        style="animation-delay: 1.2s;">
+                        <button
+                            class="group bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white px-10 py-5 rounded-full font-bold text-xl transition-all duration-500 transform hover:scale-110 hover:rotate-1 shadow-2xl"
+                            onclick="exploreMenu()">
+                            <span class="flex items-center justify-center space-x-3">
+                                <span>Explore Menu</span>
+                                <i class="fas fa-utensils group-hover:animate-bounce"></i>
+                            </span>
+                        </button>
+                        <button
+                            class="group border-3 border-amber-400 text-amber-400 hover:bg-amber-400 hover:text-white px-10 py-5 rounded-full font-bold text-xl transition-all duration-500 transform hover:scale-110 hover:-rotate-1 glass-morphism"
+                            onclick="learnMore()">
+                            <span class="flex items-center justify-center space-x-3">
+                                <span>Learn More</span>
+                                <i class="fas fa-info-circle group-hover:animate-spin"></i>
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Animated Stats -->
+                    <div class="grid grid-cols-3 gap-8 pt-16 animate-slide-in-up" style="animation-delay: 1.5s;">
+                        <div class="text-center group cursor-pointer">
+                            <div
+                                class="text-4xl sm:text-5xl font-bold text-amber-400 font-display group-hover:animate-bounce">
+                                15+</div>
+                            <div class="text-amber-200 text-sm sm:text-base font-semibold">Coffee Varieties</div>
+                            <div
+                                class="w-full h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                        </div>
+                        <div class="text-center group cursor-pointer">
+                            <div
+                                class="text-4xl sm:text-5xl font-bold text-amber-400 font-display group-hover:animate-bounce">
+                                5★</div>
+                            <div class="text-amber-200 text-sm sm:text-base font-semibold">Customer Rating</div>
+                            <div
+                                class="w-full h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                        </div>
+                        <div class="text-center group cursor-pointer">
+                            <div
+                                class="text-4xl sm:text-5xl font-bold text-amber-400 font-display group-hover:animate-bounce">
+                                24/7</div>
+                            <div class="text-amber-200 text-sm sm:text-base font-semibold">Support</div>
+                            <div
+                                class="w-full h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Proof -->
+                    <div class="flex items-center justify-center lg:justify-start space-x-6 pt-8 animate-fade-in-scale"
+                        style="animation-delay: 1.8s;">
+                        <div class="flex -space-x-2">
+                            <div
+                                class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-600 rounded-full border-2 border-white flex items-center justify-center animate-pulse">
+                                <i class="fas fa-heart text-white"></i>
+                            </div>
+                            <div class="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-600 rounded-full border-2 border-white flex items-center justify-center animate-pulse"
+                                style="animation-delay: 0.5s;">
+                                <i class="fas fa-thumbs-up text-white"></i>
+                            </div>
+                            <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-amber-600 rounded-full border-2 border-white flex items-center justify-center animate-pulse"
+                                style="animation-delay: 1s;">
+                                <i class="fas fa-star text-white"></i>
+                            </div>
+                        </div>
+                        <div class="text-amber-200">
+                            <div class="font-semibold">1000+ Happy Customers</div>
+                            <div class="text-sm opacity-80">Join our coffee community!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content - Animated Coffee Cup -->
+                <div class="flex justify-center lg:justify-end animate-slide-in-right">
+                    <div class="relative animate-hero-float">
+                        <!-- Main Tea Cup Container -->
+                        <div class="relative w-96 h-[500px] sm:w-[450px] sm:h-[550px]">
+                            <svg viewBox="0 0 450 600" class="w-full h-full drop-shadow-2xl">
+                                <!-- Cup Shadow -->
+                                <ellipse cx="225" cy="580" rx="100" ry="20" fill="rgba(0,0,0,0.4)" opacity="0.6" />
+
+                                <!-- Elegant Porcelain Saucer -->
+                                <ellipse cx="225" cy="540" rx="140" ry="30" fill="url(#porcelainSaucerGradient)" />
+                                <ellipse cx="225" cy="535" rx="135" ry="27" fill="url(#porcelainSaucerTop)" />
+                                <ellipse cx="225" cy="532" rx="130" ry="24" fill="url(#porcelainSaucerRim)" />
+                                <ellipse cx="225" cy="530" rx="125" ry="22" fill="none" stroke="url(#goldRimGradient)"
+                                    stroke-width="1" />
+
+                                <!-- Realistic Tea Cup Body - Pure White Porcelain -->
+                                <path
+                                    d="M100 240 L100 420 Q100 460 130 470 L320 470 Q350 460 350 420 L350 240 Q350 220 330 220 L120 220 Q100 220 100 240 Z"
+                                    fill="url(#porcelainGradient)" stroke="url(#porcelainStroke)" stroke-width="2" />
+
+                                <!-- Inner cup depth with realistic shadow -->
+                                <path
+                                    d="M105 245 L105 415 Q105 450 130 460 L320 460 Q345 450 345 415 L345 245 Q345 230 330 230 L120 230 Q105 230 105 245 Z"
+                                    fill="url(#innerPorcelain)" />
+
+                                <!-- Realistic Tea liquid - Amber/Brown Tea -->
+                                <path
+                                    d="M110 250 L110 410 Q110 445 130 450 L320 450 Q340 445 340 410 L340 250 Q340 240 330 240 L120 240 Q110 240 110 250 Z"
+                                    fill="url(#realTeaGradient)">
+                                    <animate attributeName="opacity" values="0.85;0.95;0.85" dur="4s"
+                                        repeatCount="indefinite" />
+                                </path>
+
+                                <!-- Tea surface with realistic color -->
+                                <ellipse cx="225" cy="250" rx="115" ry="20" fill="url(#realTeaSurface)">
+                                    <animate attributeName="rx" values="115;118;115" dur="5s"
+                                        repeatCount="indefinite" />
+                                    <animate attributeName="ry" values="20;22;20" dur="5s" repeatCount="indefinite" />
+                                </ellipse>
+
+                                <!-- Porcelain Tea Cup Handle -->
+                                <path d="M350 300 Q400 300 400 360 Q400 420 350 420" fill="none"
+                                    stroke="url(#porcelainHandleGradient)" stroke-width="16" stroke-linecap="round" />
+                                <path d="M350 305 Q390 305 390 360 Q390 415 350 415" fill="none"
+                                    stroke="url(#porcelainHandleHighlight)" stroke-width="6" stroke-linecap="round" />
+
+                                <!-- Elegant gold rim -->
+                                <ellipse cx="225" cy="220" rx="115" ry="15" fill="none" stroke="url(#goldRimGradient)"
+                                    stroke-width="2" />
+
+                                <!-- Porcelain shine effect -->
+                                <ellipse cx="180" cy="280" rx="25" ry="40" fill="url(#porcelainShine)" opacity="0.3"
+                                    transform="rotate(-20 180 280)" />
+
+                                <!-- Gentle Steam Animation -->
+                                <g class="animate-steam-rise">
+                                    <path d="M190 180 Q195 160 190 140 Q185 120 190 100 Q195 80 190 60 Q185 40 190 20"
+                                        fill="none" stroke="url(#steamGradient)" stroke-width="4" stroke-linecap="round"
+                                        opacity="0.6" />
+                                </g>
+                                <g class="animate-steam-rise" style="animation-delay: 1.5s;">
+                                    <path d="M225 185 Q230 165 225 145 Q220 125 225 105 Q230 85 225 65 Q220 45 225 25"
+                                        fill="none" stroke="url(#steamGradient)" stroke-width="4" stroke-linecap="round"
+                                        opacity="0.6" />
+                                </g>
+                                <g class="animate-steam-rise" style="animation-delay: 3s;">
+                                    <path d="M260 180 Q265 160 260 140 Q255 120 260 100 Q265 80 260 60 Q255 40 260 20"
+                                        fill="none" stroke="url(#steamGradient)" stroke-width="4" stroke-linecap="round"
+                                        opacity="0.6" />
+                                </g>
+
+                                <!-- Tea leaves floating -->
+                                <g class="animate-hero-float" style="animation-delay: 0.5s;">
+                                    <ellipse cx="130" cy="190" rx="6" ry="10" fill="#228B22"
+                                        transform="rotate(25 130 190)" />
+                                    <path d="M130 185 Q135 190 130 195" stroke="#006400" stroke-width="1" fill="none" />
+                                </g>
+                                <g class="animate-hero-float" style="animation-delay: 2s;">
+                                    <ellipse cx="320" cy="200" rx="5" ry="8" fill="#32CD32"
+                                        transform="rotate(-15 320 200)" />
+                                    <path d="M320 196 Q325 200 320 204" stroke="#228B22" stroke-width="1" fill="none" />
+                                </g>
+
+                                <!-- Gradients and Effects -->
+                                <defs>
+                                    <linearGradient id="porcelainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#FFFFFF" />
+                                        <stop offset="30%" style="stop-color:#FEFEFE" />
+                                        <stop offset="70%" style="stop-color:#F8F8F8" />
+                                        <stop offset="100%" style="stop-color:#F0F0F0" />
+                                    </linearGradient>
+
+                                    <linearGradient id="porcelainStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#E8E8E8" />
+                                        <stop offset="100%" style="stop-color:#D0D0D0" />
+                                    </linearGradient>
+
+                                    <linearGradient id="innerPorcelain" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#F5F5F5;stop-opacity:0.3" />
+                                        <stop offset="100%" style="stop-color:#E8E8E8;stop-opacity:0.6" />
+                                    </linearGradient>
+
+                                    <linearGradient id="realTeaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#D2691E" />
+                                        <stop offset="30%" style="stop-color:#CD853F" />
+                                        <stop offset="70%" style="stop-color:#A0522D" />
+                                        <stop offset="100%" style="stop-color:#8B4513" />
+                                    </linearGradient>
+
+                                    <radialGradient id="realTeaSurface" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" style="stop-color:#DEB887" />
+                                        <stop offset="40%" style="stop-color:#D2691E" />
+                                        <stop offset="80%" style="stop-color:#A0522D" />
+                                        <stop offset="100%" style="stop-color:#8B4513" />
+                                    </radialGradient>
+
+                                    <linearGradient id="goldRimGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#FFD700" />
+                                        <stop offset="50%" style="stop-color:#FFA500" />
+                                        <stop offset="100%" style="stop-color:#FF8C00" />
+                                    </linearGradient>
+
+                                    <linearGradient id="porcelainHandleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#FFFFFF" />
+                                        <stop offset="50%" style="stop-color:#F8F8F8" />
+                                        <stop offset="100%" style="stop-color:#F0F0F0" />
+                                    </linearGradient>
+
+                                    <linearGradient id="porcelainHandleHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#FFFFFF" />
+                                        <stop offset="100%" style="stop-color:#F5F5F5" />
+                                    </linearGradient>
+
+                                    <linearGradient id="porcelainShine" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.8" />
+                                        <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0.2" />
+                                    </linearGradient>
+
+                                    <linearGradient id="steamGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.8" />
+                                        <stop offset="50%" style="stop-color:#F0F0F0;stop-opacity:0.6" />
+                                        <stop offset="100%" style="stop-color:#E0E0E0;stop-opacity:0.2" />
+                                    </linearGradient>
+
+                                    <linearGradient id="porcelainSaucerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#F8F8F8" />
+                                        <stop offset="50%" style="stop-color:#F0F0F0" />
+                                        <stop offset="100%" style="stop-color:#E8E8E8" />
+                                    </linearGradient>
+
+                                    <linearGradient id="porcelainSaucerTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#FFFFFF" />
+                                        <stop offset="100%" style="stop-color:#F8F8F8" />
+                                    </linearGradient>
+
+                                    <linearGradient id="porcelainSaucerRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#FFFFFF" />
+                                        <stop offset="100%" style="stop-color:#F5F5F5" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <!-- Floating Elements Around Cup -->
+                        <div class="absolute -top-16 -left-16 text-5xl animate-hero-float opacity-80"><i
+                                class="fas fa-mug-hot text-amber-400"></i></div>
+                        <div class="absolute -top-8 -right-20 text-4xl animate-hero-float opacity-70"
+                            style="animation-delay: 2s;"><i class="fas fa-leaf text-green-500"></i></div>
+                        <div class="absolute -bottom-8 -left-12 text-3xl animate-hero-float opacity-60"
+                            style="animation-delay: 3s;"><i class="fas fa-leaf text-green-600"></i></div>
+                        <div class="absolute top-32 -right-24 text-3xl animate-hero-float opacity-50"
+                            style="animation-delay: 4s;"><i class="fas fa-star text-yellow-400"></i></div>
+                        <div class="absolute bottom-20 -right-16 text-2xl animate-hero-float opacity-70"
+                            style="animation-delay: 5s;"><i class="fas fa-sparkles text-yellow-300"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- Footer Section -->
+    <footer
+        class="bg-gradient-to-br from-amber-900 via-orange-900 to-amber-800 text-white py-8 relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-4 left-16 text-2xl animate-hero-float opacity-20"><i
+                    class="fas fa-coffee text-amber-400"></i></div>
+            <div class="absolute top-4 right-20 text-xl animate-hero-float opacity-15" style="animation-delay: 2s;"><i
+                    class="fas fa-seedling text-green-400"></i></div>
+            <div class="absolute bottom-4 left-12 text-2xl animate-hero-float opacity-10" style="animation-delay: 4s;">
+                <i class="fas fa-mug-hot text-amber-300"></i></div>
+            <div class="absolute bottom-4 right-16 text-xl animate-hero-float opacity-25" style="animation-delay: 6s;">
+                <i class="fas fa-star text-yellow-400"></i></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 animate-fade-in-scale">
+                <div class="text-amber-200 text-lg">
+                    © 2025 <span class="text-amber-300 font-semibold">Classic Coffee.</span> All rights reserved.
+                </div>
+                <div class="text-amber-300 font-medium">
+                    <span class="inline-flex items-center space-x-2">
+                        <span>Designed & Developed by</span>
+                        <a href="https://hamdhanmurshid.netlify.app/" target="_blank"
+                            class="text-white font-bold hover:text-amber-400 hover:underline transition-all duration-300 transform hover:scale-105 ml-1">
+                            Hamdhan Murshid
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-amber-400 via-orange-500 to-amber-400">
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Explore menu function
+        function exploreMenu() {
+            // Create a beautiful notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-24 right-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white p-6 rounded-2xl shadow-2xl z-50 transform translate-x-full transition-transform duration-500';
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-utensils text-2xl animate-spin"></i>
+                    <div>
+                        <div class="font-bold text-lg">Menu Coming Soon!</div>
+                        <div class="text-sm opacity-90">Our delicious menu is brewing...</div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+
+        // Learn more function
+        function learnMore() {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-24 left-4 glass-morphism text-white p-6 rounded-2xl shadow-2xl z-50 transform -translate-x-full transition-transform duration-500';
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-info-circle text-2xl animate-pulse"></i>
+                    <div>
+                        <div class="font-bold text-lg">Our Story</div>
+                        <div class="text-sm opacity-90">Crafting perfect coffee since 2010!</div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.remove('-translate-x-full');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.add('-translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+
+
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(101, 67, 33, 0.9)'; // Dark brown
+                navbar.style.backdropFilter = 'blur(20px)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.1)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            }
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('#home');
+            const speed = scrolled * 0.3;
+
+            if (parallax && scrolled < window.innerHeight) {
+                parallax.style.transform = `translateY(${speed}px)`;
+            }
+        });
+
+
+
+        // Add interactive hover effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add cursor trail effect
+            let mouseX = 0, mouseY = 0;
+            let trailX = 0, trailY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function animateTrail() {
+                trailX += (mouseX - trailX) * 0.1;
+                trailY += (mouseY - trailY) * 0.1;
+
+                const trail = document.querySelector('.cursor-trail');
+                if (trail) {
+                    trail.style.left = trailX + 'px';
+                    trail.style.top = trailY + 'px';
+                }
+
+                requestAnimationFrame(animateTrail);
+            }
+
+            // Create cursor trail
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail fixed w-6 h-6 bg-amber-400 rounded-full pointer-events-none z-50 opacity-30 blur-sm';
+            document.body.appendChild(trail);
+
+            animateTrail();
+        });
+
+        // Add click ripple effect
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.className = 'fixed w-4 h-4 bg-amber-400 rounded-full pointer-events-none z-50 animate-ping';
+            ripple.style.left = (e.clientX - 8) + 'px';
+            ripple.style.top = (e.clientY - 8) + 'px';
+            document.body.appendChild(ripple);
+
+            setTimeout(() => {
+                document.body.removeChild(ripple);
+            }, 1000);
+        });
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'96d7a4fa0540cdf6',t:'MTc1NDkxNDM4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
